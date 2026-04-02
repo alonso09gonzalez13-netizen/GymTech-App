@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil Élite: {{ atleta.nombre }} - GymTech</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* --- CORE FUTURISTA --- */
+        :root {
+            --bg-dark: #0a0a0c;
+            --bg-card: #1a1a1e;
+            --neon-blue: #00f2fe;
+            --neon-purple: #9d00ff;
+            --neon-magenta: #ff0055;
+            --text-main: #f0f0f5;
+            --text-mute: #a0a0b0;
+            --shadow-glow: 0 0 15px rgba(0, 242, 254, 0.4);
+            --transition: all 0.3s ease;
+        }
+
+        body { font-family: 'Segoe UI', Roboto, Helvetica, sans-serif; background-color: var(--bg-dark); color: var(--text-main); margin: 0; padding: 20px; overflow-x: hidden; }
+        
+        .app-container { max-width: 1200px; margin: auto; }
+
+        /* --- NAVEGACIÓN --- */
+        .nav-header { display: flex; justify-content: space-between; align-items: center; padding: 15px; background: var(--bg-card); border-radius: 8px; border-bottom: 2px solid var(--neon-blue); margin-bottom: 20px; }
+        .back-btn { text-decoration: none; color: var(--neon-blue); font-weight: bold; font-size: 14px; border: 1px solid var(--neon-blue); padding: 8px 15px; border-radius: 4px; transition: var(--transition); }
+        .back-btn:hover { background: rgba(0, 242, 254, 0.1); box-shadow: 0 0 10px rgba(0, 242, 254, 0.3); }
+        .logo { font-size: 20px; font-weight: 800; color: var(--text-main); text-transform: uppercase; letter-spacing: 2px; }
+        .logo span { color: var(--neon-magenta); }
+
+        /* --- GRID PRINCIPAL --- */
+        .main-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 20px; }
+        @media (max-width: 768px) { .main-grid { grid-template-columns: 1fr; } }
+
+        /* --- TARJETAS --- */
+        .card { background-color: var(--bg-card); border-radius: 8px; border: 1px solid rgba(240, 240, 245, 0.05); padding: 25px; transition: var(--transition); position: relative; overflow: hidden; }
+        .card-title { font-size: 14px; text-transform: uppercase; letter-spacing: 2px; color: var(--text-mute); margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+        .card-title i { color: var(--neon-magenta); }
+
+        /* --- COLUMNA 1: INFO DEL ATLETA --- */
+        .atleta-info h1 { font-size: 32px; margin: 0 0 10px 0; color: var(--text-main); }
+        .enfoque-tag { background: linear-gradient(90deg, #9d00ff33, #ff005533); border: 1px solid var(--neon-magenta); color: var(--neon-magenta); padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: bold; display: inline-block; margin-bottom: 25px; text-transform: uppercase; }
+
+        .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .stat-box { background: rgba(240, 240, 245, 0.03); border-radius: 6px; padding: 15px; border: 1px solid transparent; }
+        .stat-label { font-size: 12px; color: var(--text-mute); text-transform: uppercase; }
+        .stat-value { font-size: 24px; font-weight: bold; color: var(--neon-blue); margin-top: 5px; }
+        .stat-unit { font-size: 14px; color: var(--text-mute); margin-left: 3px; }
+
+        .calorias-destacado { grid-column: span 2; background: rgba(157, 0, 255, 0.05); border: 1px solid rgba(157, 0, 255, 0.2); }
+        .calorias-destacado .stat-value { color: var(--neon-purple); }
+
+        /* --- COLUMNA 2: FORMULARIO Y TABLA --- */
+        .form-container form p { display: grid; grid-template-columns: 1fr; gap: 5px; margin-bottom: 15px; }
+        .form-container label { font-size: 12px; color: var(--text-mute); text-transform: uppercase; }
+        .form-container input { background: #000; border: 1px solid rgba(240, 240, 245, 0.1); padding: 12px; border-radius: 4px; color: var(--text-main); font-size: 16px; width: 100%; box-sizing: border-box; }
+        .form-container input:focus { outline: none; border-color: var(--neon-blue); box-shadow: var(--shadow-glow); }
+
+        .btn-registrar { width: 100%; background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple)); border: none; padding: 15px; color: var(--text-main); font-size: 16px; font-weight: bold; text-transform: uppercase; border-radius: 4px; cursor: pointer; transition: var(--transition); display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 10px; }
+        .btn-registrar:hover { box-shadow: 0 0 20px rgba(0, 242, 254, 0.6); transform: scale(1.02); }
+
+        .table-responsive { width: 100%; overflow-x: auto; margin-top: 15px; }
+        table { width: 100%; border-collapse: collapse; }
+        th { text-align: left; font-size: 12px; text-transform: uppercase; color: var(--text-mute); padding: 12px; border-bottom: 2px solid rgba(240, 240, 245, 0.05); }
+        td { padding: 15px 12px; border-bottom: 1px solid rgba(240, 240, 245, 0.03); font-size: 15px; }
+        .peso-td { font-weight: bold; color: var(--neon-blue); }
+        .reps-td { font-style: italic; color: var(--neon-purple); }
+        .fecha-td { color: var(--text-mute); font-size: 13px; }
+
+        .empty-history { text-align: center; padding: 40px; color: var(--text-mute); font-style: italic; background: rgba(240, 240, 245, 0.01); border-radius: 4px; border: 1px dashed rgba(240, 240, 245, 0.1); margin-top: 15px; }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <header class="nav-header">
+            <div class="logo">GYM<span>TECH</span></div>
+            <a href="{% url 'inicio' %}" class="back-btn"><i class="fas fa-arrow-left"></i> VOLVER AL PANEL</a>
+        </header>
+
+        <main class="main-grid">
+            
+            <section class="atleta-info">
+                <div class="card">
+                    <div class="card-title"><i class="fas fa-id-card-alt"></i> EXPEDIENTE DE ÉLITE</div>
+                    
+                    <h1>{{ atleta.nombre }}</h1>
+                    <div class="enfoque-tag">{{ atleta.enfoque }}</div>
+
+                    <div class="stat-grid">
+                        <div class="stat-box">
+                            <div class="stat-label">EDAD</div>
+                            <div class="stat-value">{{ atleta.edad }} <span class="stat-unit">años</span></div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-label">GENOTIPO</div>
+                            <div class="stat-value">{% if atleta.sexo == 'M' %}<i class="fas fa-mars"></i>{% else %}<i class="fas fa-venus"></i>{% endif %}</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-label">PESO CORPORAL</div>
+                            <div class="stat-value">{{ atleta.peso_kg }} <span class="stat-unit">kg</span></div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-label">ESTATURA</div>
+                            <div class="stat-value">{{ atleta.estatura_m }} <span class="stat-unit">m</span></div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-label">ÍNDICE MASA CORPORAL</div>
+                            <div class="stat-value">{{ atleta.calcular_imc }}</div>
+                        </div>
+                        <div class="stat-box calorias-destacado">
+                            <div class="stat-label">REQUERIMIENTO CALÓRICO DIARIO</div>
+                            <div class="stat-value">{{ atleta.calcular_calorias }} <span class="stat-unit">kcal</span></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="operaciones-rutina">
+                
+                <div class="card form-container">
+                    <div class="card-title"><i class="fas fa-plus-circle"></i> REGISTRAR NUEVA SERIE</div>
+                    <form method="post">
+                        {% csrf_token %}
+                        {{ form.as_p }}
+                        <button type="submit" class="btn-registrar">
+                            <i class="fas fa-bolt"></i> INYECTAR DATOS DE FUERZA
+                        </button>
+                    </form>
+                </div>
+
+                <div class="card historial-container" style="margin-top: 20px;">
+                    <div class="card-title"><i class="fas fa-history"></i> REGISTRO HISTÓRICO DE POTENCIA</div>
+                    
+                    {% if historial %}
+                        <div class="table-responsive">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th><i class="fas fa-running"></i> EJERCICIO</th>
+                                        <th><i class="fas fa-weight-hanging"></i> PESO (KG)</th>
+                                        <th><i class="fas fa-redo"></i> REPS</th>
+                                        <th><i class="fas fa-calendar-alt"></i> FECHA</th>
+                                    </tr> </thead>
+                                <tbody>
+                                    {% for registro in historial %}
+                                        <tr>
+                                            <td>{{ registro.ejercicio }}</td>
+                                            <td class="peso-td">{{ registro.peso_levantado_kg }}</td>
+                                            <td class="reps-td">{{ registro.repeticiones }}</td>
+                                            <td class="fecha-td">{{ registro.fecha_entrenamiento|date:"d/M/Y" }}</td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <div class="empty-history">
+                            <i class="fas fa-database" style="font-size: 30px; margin-bottom: 10px; color: rgba(240, 240, 245, 0.05);"></i>
+                            <p>No se han inyectado registros de potencia en el sistema.</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </section>
+        </main>
+
+    </div>
+</body>
+</html>

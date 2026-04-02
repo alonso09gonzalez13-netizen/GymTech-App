@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Operativo - GymTech</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* --- CORE FUTURISTA --- */
+        :root {
+            --bg-dark: #0a0a0c;
+            --bg-card: #1a1a1e;
+            --neon-blue: #00f2fe;
+            --neon-purple: #9d00ff;
+            --neon-magenta: #ff0055;
+            --text-main: #f0f0f5;
+            --text-mute: #a0a0b0;
+            --shadow-glow: 0 0 15px rgba(0, 242, 254, 0.4);
+            --transition: all 0.3s ease;
+        }
+
+        body { font-family: 'Segoe UI', Roboto, Helvetica, sans-serif; background-color: var(--bg-dark); color: var(--text-main); margin: 0; padding: 20px; overflow-x: hidden; }
+        
+        .app-container { max-width: 1200px; margin: auto; }
+
+        /* --- NAVEGACIÓN --- */
+        .nav-header { display: flex; justify-content: space-between; align-items: center; padding: 15px; background: var(--bg-card); border-radius: 8px; border-bottom: 2px solid var(--neon-blue); margin-bottom: 30px; box-shadow: var(--shadow-glow); }
+        .logo { font-size: 24px; font-weight: 800; color: var(--text-main); text-transform: uppercase; letter-spacing: 2px; }
+        .logo span { color: var(--neon-magenta); }
+        .system-status { color: var(--neon-blue); font-size: 14px; font-weight: bold; display: flex; align-items: center; gap: 8px; }
+        .system-status i { animation: pulse 2s infinite; }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; text-shadow: var(--shadow-glow); }
+            100% { opacity: 1; }
+        }
+
+        .dashboard-title { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(240, 240, 245, 0.1); padding-bottom: 15px; margin-bottom: 25px; }
+        .dashboard-title h2 { margin: 0; color: var(--text-main); font-weight: 300; letter-spacing: 1px; }
+        .dashboard-title h2 i { color: var(--neon-purple); margin-right: 10px; }
+
+        /* --- GRID DE ATLETAS --- */
+        .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
+
+        .atleta-card { background-color: var(--bg-card); border-radius: 8px; border: 1px solid rgba(240, 240, 245, 0.05); padding: 25px; text-decoration: none; color: inherit; transition: var(--transition); display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; }
+        .atleta-card:hover { transform: translateY(-5px); border-color: rgba(157, 0, 255, 0.5); box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5); }
+        
+        .atleta-card::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: linear-gradient(to bottom, var(--neon-blue), var(--neon-purple)); transform: scaleY(0); transition: var(--transition); transform-origin: top; }
+        .atleta-card:hover::before { transform: scaleY(1); }
+
+        .card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15px; }
+        .card-header h3 { margin: 0; font-size: 22px; color: var(--text-main); }
+        .age-badge { background: rgba(240, 240, 245, 0.05); color: var(--text-mute); padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: bold; }
+
+        .card-body p { margin: 8px 0; font-size: 14px; color: var(--text-mute); display: flex; justify-content: space-between; border-bottom: 1px dashed rgba(240, 240, 245, 0.05); padding-bottom: 5px; }
+        .card-body p span { color: var(--text-main); font-weight: bold; }
+        .card-body p i { color: var(--neon-blue); width: 20px; }
+        .val-calorias { color: var(--neon-magenta) !important; font-size: 16px; }
+
+        .card-footer { margin-top: 20px; text-align: right; font-size: 13px; font-weight: bold; color: var(--neon-purple); text-transform: uppercase; letter-spacing: 1px; transition: var(--transition); }
+        .atleta-card:hover .card-footer { color: var(--neon-blue); }
+
+        /* Estado Vacío */
+        .empty-state { grid-column: 1 / -1; text-align: center; padding: 60px 20px; background: rgba(240, 240, 245, 0.01); border-radius: 8px; border: 1px dashed rgba(240, 240, 245, 0.1); }
+        .empty-state i { font-size: 40px; color: var(--text-mute); margin-bottom: 15px; opacity: 0.5; }
+        .empty-state h3 { color: var(--text-main); margin-bottom: 10px; }
+        .empty-state p { color: var(--text-mute); }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <header class="nav-header">
+            <div class="logo">GYM<span>TECH</span></div>
+            <div class="system-status"><i class="fas fa-circle"></i> SISTEMA EN LÍNEA</div>
+        </header>
+
+        <main>
+            <div class="dashboard-title">
+                <h2><i class="fas fa-users"></i> ROSTER DE ATLETAS ACTIVOS</h2>
+            </div>
+
+            <div class="cards-grid">
+                {% for atleta in atletas %}
+                    <a href="{% url 'perfil_atleta' atleta.id %}" class="atleta-card">
+                        <div class="card-header">
+                            <h3>{{ atleta.nombre }}</h3>
+                            <span class="age-badge">{{ atleta.edad }} AÑOS</span>
+                        </div>
+                        
+                        <div class="card-body">
+                            <p><i class="fas fa-bullseye"></i> ENFOQUE: <span>{{ atleta.enfoque }}</span></p>
+                            <p><i class="fas fa-weight"></i> IMC: <span>{{ atleta.calcular_imc }}</span></p>
+                            <p><i class="fas fa-fire-alt"></i> MANTENIMIENTO: <span class="val-calorias">{{ atleta.calcular_calorias }} kcal</span></p>
+                        </div>
+
+                        <div class="card-footer">
+                            ACCEDER AL EXPEDIENTE <i class="fas fa-chevron-right"></i>
+                        </div>
+                    </a>
+                {% empty %}
+                    <div class="empty-state">
+                        <i class="fas fa-user-astronaut"></i>
+                        <h3>NO HAY ATLETAS REGISTRADOS</h3>
+                        <p>Ingresa al panel de administrador interno para dar de alta al primer sujeto.</p>
+                    </div>
+                {% endfor %}
+            </div>
+        </main>
+
+    </div>
+
+</body>
+</html>
